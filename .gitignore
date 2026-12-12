@@ -1,0 +1,68 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environments & packaging
+.venv/
+venv/
+env/
+ENV/
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+
+# Environment variables & credentials (NEVER commit secrets)
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+credentials*.json
+client_secret*.json
+*physionet*
+
+# Datasets (keep large / clinical / generated data in Google Drive, not GitHub)
+data/*
+!data/.gitkeep
+*.csv
+*.parquet
+*.feather
+*.xlsx
+*.tsv
+*.zip
+*.tar.gz
+*.gz
+
+# Model weights, checkpoints & serialized artifacts (stored in Google Drive)
+models/*
+!models/.gitkeep
+*.h5
+*.keras
+*.hdf5
+*.ckpt
+*.weights.h5
+*.pt
+*.pth
+*.onnx
+*.pkl
+*.joblib
+*.npy
+*.npz
+
+# Generated outputs & large reports
+outputs/*
+!outputs/.gitkeep
+reports/*.pdf
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
