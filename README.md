@@ -27,18 +27,37 @@ To support development on resource-constrained laptops (limited RAM, storage, an
 ehr-anomaly-detection-deep-learning/
 ├── data/                 # Local placeholder only (datasets live in Google Drive)
 ├── notebooks/            # Google Colab notebooks (GPU/CPU + Drive integration)
-│   └── 01_setup_and_synthetic_data.ipynb
+│   ├── 01_setup_and_synthetic_data.ipynb
+│   ├── 02_preprocessing_and_eda.ipynb
+│   ├── 03_train_lstm_autoencoder.ipynb
+│   ├── 04_evaluation_and_baseline.ipynb
+│   └── 05_export_and_inference.ipynb
 ├── src/                  # Modular Python source code
 │   ├── __init__.py
-│   ├── config.py         # Project paths, vital signs & default hyperparameters
-│   └── data_generator.py # Controlled synthetic EHR time-series generator
+│   ├── config.py             # Project paths, vital signs & default hyperparameters
+│   ├── data_generator.py     # Controlled synthetic EHR time-series generator
+│   ├── preprocessing.py      # Leakage-safe cleaning, splitting, scaling & windowing
+│   ├── lstm_autoencoder.py   # LSTM Autoencoder, thresholding & checkpoint/resume
+│   ├── baseline.py           # Isolation Forest baseline on identical splits
+│   ├── evaluation.py         # Metrics (Precision/Recall/F1/ROC-AUC/PR-AUC) & plots
+│   └── inference.py          # Batch & patient-level scoring without retraining
 ├── models/               # Local placeholder only (weights/checkpoints in Drive)
-├── dashboard/            # Streamlit healthcare anomaly detection dashboard
+├── dashboard/
+│   └── app.py            # Streamlit healthcare anomaly detection dashboard
 ├── outputs/              # Local placeholder only (plots & exported results in Drive)
-├── reports/              # Research report outline & templates
-├── docs/                 # Architecture, methodology & dataset documentation
-├── tests/                # Lightweight unit tests
-│   └── test_data_generator.py
+├── reports/
+│   └── final_research_report_outline.md
+├── docs/
+│   ├── methodology.md
+│   ├── architecture.md
+│   ├── dataset.md
+│   └── model_and_evaluation.md
+├── tests/                # Lightweight unit tests (zero local DL training)
+│   ├── test_data_generator.py
+│   ├── test_preprocessing.py
+│   ├── test_lstm_autoencoder.py
+│   ├── test_baseline.py
+│   └── test_evaluation.py
 ├── .env.example          # Environment configuration template
 ├── .gitignore            # Excludes datasets, checkpoints, secrets & caches
 ├── requirements.txt      # Python dependencies
@@ -64,12 +83,25 @@ ehr-anomaly-detection-deep-learning/
 1. Open [Google Colab](https://colab.research.google.com/).
 2. Select **File → Open notebook → GitHub** and enter:
    `https://github.com/Hassan285hk/ehr-anomaly-detection-deep-learning`
-3. Open `notebooks/01_setup_and_synthetic_data.ipynb`.
-4. Enable GPU acceleration: **Runtime → Change runtime type → T4 GPU** (the notebook also supports automatic CPU fallback).
-5. Run the cells in order:
-   - The notebook mounts your Google Drive at `/content/drive`.
-   - Clones/pulls this repository into `/content/ehr-anomaly-detection-deep-learning`.
-   - Generates the synthetic EHR dataset and saves it to `/content/drive/MyDrive/ehr-anomaly-detection/data/`.
+3. Enable GPU acceleration: **Runtime → Change runtime type → T4 GPU** (automatic CPU fallback is built in).
+4. Run the notebooks in order:
+   - `notebooks/01_setup_and_synthetic_data.ipynb` — Hardware check, Drive mount, repo sync, synthetic dataset generation.
+   - `notebooks/02_preprocessing_and_eda.ipynb` — Leakage-safe patient-wise splits, scaling, and sliding-window creation.
+   - `notebooks/03_train_lstm_autoencoder.ipynb` — LSTM Autoencoder training with periodic Drive checkpoint/resume & validation thresholding.
+   - `notebooks/04_evaluation_and_baseline.ipynb` — Isolation Forest baseline comparison, Precision/Recall/F1/ROC-AUC/PR-AUC & plots.
+   - `notebooks/05_export_and_inference.ipynb` — Package model, scaler, threshold, metrics, and sample test inference into `ehr_dashboard_bundle.zip`.
+
+---
+
+## Running the Streamlit Dashboard Locally
+
+After running Notebook `05` in Google Colab, download `ehr_dashboard_bundle.zip` from Google Drive and extract it into `outputs/exported_bundle/` (never commit this folder to GitHub). Then launch:
+
+```bash
+streamlit run dashboard/app.py
+```
+
+The dashboard loads exported artifacts directly and **never retrains** inside the UI.
 
 ---
 
@@ -98,12 +130,11 @@ git push origin main
 
 ---
 
-## Development Roadmap
+## Development Status
 
-- **Phase 1:** Project setup, repository initialization, synthetic EHR generator, and initial Colab notebook *(Current)*
-- **Phase 2–3:** Preprocessing pipeline (missing values, deduplication, normalization, patient-wise chronological sequences, leakage-safe splits)
-- **Phase 4:** LSTM Autoencoder model with checkpoint/resume on Google Drive
-- **Phase 5–6:** Isolation Forest baseline & full evaluation suite (Precision, Recall, F1, ROC-AUC, PR-AUC)
-- **Phase 7:** Complete Colab notebook suite (preprocessing, training, evaluation, export, inference)
-- **Phase 8:** Streamlit healthcare anomaly detection dashboard
-- **Phase 9–10:** Full documentation, research report outline, end-to-end testing & verification
+- **Phase 1–2:** Project setup, GitHub repo, synthetic EHR generator, and Colab setup notebook *(Complete)*
+- **Phase 3:** Leakage-safe preprocessing pipeline (`src/preprocessing.py`) *(Complete)*
+- **Phase 4–6:** LSTM Autoencoder with Drive checkpoint/resume, Isolation Forest baseline, and evaluation suite *(Complete)*
+- **Phase 7:** Full Google Colab notebook suite (`01`–`05`) *(Complete)*
+- **Phase 8:** Streamlit healthcare anomaly detection dashboard (`dashboard/app.py`) *(Complete)*
+- **Phase 9–10:** Documentation, research report outline, unit verification, and GitHub sync *(Complete — ready for Colab GPU execution)*
