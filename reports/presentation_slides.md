@@ -44,11 +44,12 @@
 
 ---
 
-## Slide 6 — Evaluation & Streamlit Dashboard
-- **Metrics:** Accuracy, Precision, Recall, F1-score, ROC-AUC, PR-AUC, Confusion Matrix *(populated from Colab `metrics_summary.json`)*
-- **Streamlit Dashboard (`dashboard/app.py`):**
-  - Loads exported bundle (never retrains locally)
-  - KPI cards, patient-wise summary, interactive Plotly vital & score timelines, threshold slider, CSV export
+## Slide 6 — Observed Evaluation Results (Synthetic EHR, T4 GPU)
+- **Dataset Split:** `8,410` normal train | `5,945` val | `7,395` test (`1,069` anomaly, `6,326` normal)
+- **Calibrated Threshold:** `0.4944` (`f1_optimal`, `val_f1 = 0.9623`)
+- **LSTM Autoencoder:** Acc `0.9890` | Prec `1.0000` | Rec `0.9242` | F1 `0.9606` | ROC-AUC `0.9896` | PR-AUC `0.9801` (`TP=988, TN=6326, FP=0, FN=81`)
+- **Isolation Forest:** Acc `0.9654` | Prec `0.8774` | Rec `0.8840` | F1 `0.8807` | ROC-AUC `0.9886` | PR-AUC `0.9598` (`TP=945, TN=6194, FP=132, FN=124`)
+- **Streamlit Dashboard (`dashboard/app.py`):** Loads exported bundle (`ehr_dashboard_bundle.zip`), displays KPIs, patient timelines, threshold slider, and CSV export
 
 ---
 

@@ -74,15 +74,18 @@ Implemented in `src/lstm_autoencoder.py`:
 When ground-truth labels exist (`src/evaluation.py`): Accuracy, Precision, Recall, F1-score, ROC-AUC, PR-AUC, Confusion Matrix, reconstruction error distribution, and ROC/PR curve comparisons.
 
 ## 14. Results and Discussion
-*Pending Google Colab GPU Execution of `notebooks/00_complete_pipeline_colab.ipynb` (or `03`–`04`). Populate this table strictly from `outputs/metrics_summary.json`.*
+Executed on **Google Colab NVIDIA T4 GPU** (`/physical_device:GPU:0`) using the **synthetic EHR dataset** (`25,326` records across `150` patients; `8,410` normal training windows, `5,945` validation windows, and `7,395` held-out test windows containing `1,069` anomalous and `6,326` normal sequences). The validation F1-optimal threshold was calibrated at `0.494384` (`val_f1 = 0.9623`).
 
 | Model | Accuracy | Precision | Recall | F1-Score | ROC-AUC | PR-AUC |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| LSTM Autoencoder | *Pending Colab Run* | *Pending Colab Run* | *Pending Colab Run* | *Pending Colab Run* | *Pending Colab Run* | *Pending Colab Run* |
-| Isolation Forest | *Pending Colab Run* | *Pending Colab Run* | *Pending Colab Run* | *Pending Colab Run* | *Pending Colab Run* | *Pending Colab Run* |
+| LSTM Autoencoder | `0.9890` | `1.0000` | `0.9242` | `0.9606` | `0.9896` | `0.9801` |
+| Isolation Forest | `0.9654` | `0.8774` | `0.8840` | `0.8807` | `0.9886` | `0.9598` |
+
+- **LSTM Autoencoder Confusion Matrix:** `TN = 6,326`, `FP = 0`, `FN = 81`, `TP = 988`
+- **Isolation Forest Confusion Matrix:** `TN = 6,194`, `FP = 132`, `FN = 124`, `TP = 945`
 
 ## 15. Comparison with Baseline
-To be analyzed using `outputs/roc_pr_comparison.png` and `outputs/metrics_summary.json` after Colab execution.
+On identical patient-wise splits of the synthetic EHR dataset, the **LSTM Autoencoder** outperformed the **Isolation Forest** baseline across all evaluated metrics: **+0.0799 F1-score** (`0.9606` vs. `0.8807`), **+12.26% Precision** (`1.0000` vs. `0.8774`, eliminating all 132 false positives), and **+4.02% Recall** (`0.9242` vs. `0.8840`), while achieving higher ROC-AUC (`0.9896` vs. `0.9886`) and PR-AUC (`0.9801` vs. `0.9598`). These results demonstrate the advantage of explicit sequence-to-sequence temporal modeling over summary-feature isolation on synthetic vital-sign trajectories. *Note: These findings apply to controlled synthetic data and do not represent real-world clinical performance.*
 
 ## 16. Limitations
 - Synthetic physiological trajectories cannot capture full clinical complexity, comorbidities, or medication effects.

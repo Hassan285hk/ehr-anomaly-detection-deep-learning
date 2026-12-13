@@ -11,11 +11,16 @@
 ## Baseline Model (`src/baseline.py`)
 - **Isolation Forest** (`n_estimators=200`) trained on sequence summary features (`mean`, `std`, `min`, `max`, `delta`) from the exact same normal training sequences.
 
-## Results Template (Populate After Running Notebook 04 in Google Colab)
+## Observed Results (Synthetic EHR Dataset — Colab T4 GPU Run)
 
-> Do not fabricate metrics. Record only observed outputs from `outputs/metrics_summary.json`.
+> **Dataset Notice:** These metrics were obtained on the **synthetic EHR dataset** (`25,326` rows across `150` patients; `8,410` normal training windows, `5,945` validation windows, `7,395` held-out test windows with `1,069` anomalous and `6,326` normal windows). They are **not** real-world clinical results.  
+> **Hardware:** Google Colab NVIDIA T4 GPU (`/physical_device:GPU:0`), `40` epochs, calibrated validation threshold `0.494384` (`f1_optimal`, `val_f1=0.9623`).
 
-| Model | Precision | Recall | F1-Score | ROC-AUC | PR-AUC |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| LSTM Autoencoder | *TBD (Colab)* | *TBD (Colab)* | *TBD (Colab)* | *TBD (Colab)* | *TBD (Colab)* |
-| Isolation Forest | *TBD (Colab)* | *TBD (Colab)* | *TBD (Colab)* | *TBD (Colab)* | *TBD (Colab)* |
+| Model | Accuracy | Precision | Recall | F1-Score | ROC-AUC | PR-AUC |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| LSTM Autoencoder | `0.9890` | `1.0000` | `0.9242` | `0.9606` | `0.9896` | `0.9801` |
+| Isolation Forest | `0.9654` | `0.8774` | `0.8840` | `0.8807` | `0.9886` | `0.9598` |
+
+### Confusion Matrices (Held-Out Test Set, `N = 7,395`)
+- **LSTM Autoencoder:** `TN = 6,326`, `FP = 0`, `FN = 81`, `TP = 988`
+- **Isolation Forest:** `TN = 6,194`, `FP = 132`, `FN = 124`, `TP = 945`
