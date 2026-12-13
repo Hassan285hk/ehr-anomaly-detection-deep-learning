@@ -237,6 +237,7 @@ if metrics_data:
         rows.append(
             {
                 "Model": model_name,
+                "Accuracy": m.get("accuracy"),
                 "Precision": m.get("precision"),
                 "Recall": m.get("recall"),
                 "F1-Score": m.get("f1_score"),

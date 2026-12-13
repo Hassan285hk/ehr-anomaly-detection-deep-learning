@@ -13,9 +13,40 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from src.lstm_autoencoder import (
+    LSTMAutoencoderConfig,
+    build_lstm_autoencoder,
     compute_reconstruction_errors,
+    load_lstm_artifacts,
+    save_lstm_artifacts,
     select_anomaly_threshold,
 )
+
+
+def test_model_architecture_shapes_and_serialization(tmp_path: Path) -> None:
+    cfg = LSTMAutoencoderConfig(
+        window_size=12,
+        n_features=6,
+        encoder_units=16,
+        latent_dim=8,
+        epochs=1,
+    )
+    model = build_lstm_autoencoder(cfg)
+    dummy_x = np.zeros((2, 12, 6), dtype=np.float32)
+    out = model(dummy_x, training=False).numpy()
+    assert out.shape == (2, 12, 6)
+
+    saved_dir = save_lstm_artifacts(
+        model=model,
+        threshold=0.25,
+        threshold_meta={"method": "unit_test"},
+        config=cfg,
+        output_dir=tmp_path / "lstm_model",
+    )
+    loaded_model, loaded_meta = load_lstm_artifacts(saved_dir)
+    out2 = loaded_model(dummy_x, training=False).numpy()
+    assert out2.shape == (2, 12, 6)
+    assert np.allclose(out, out2, atol=1e-5)
+    assert loaded_meta["threshold"] == 0.25
 
 
 def test_reconstruction_error_metrics() -> None:

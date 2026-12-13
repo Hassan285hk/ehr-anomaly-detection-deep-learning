@@ -27,6 +27,7 @@ To support development on resource-constrained laptops (limited RAM, storage, an
 ehr-anomaly-detection-deep-learning/
 ├── data/                 # Local placeholder only (datasets live in Google Drive)
 ├── notebooks/            # Google Colab notebooks (GPU/CPU + Drive integration)
+│   ├── 00_complete_pipeline_colab.ipynb
 │   ├── 01_setup_and_synthetic_data.ipynb
 │   ├── 02_preprocessing_and_eda.ipynb
 │   ├── 03_train_lstm_autoencoder.ipynb
@@ -38,8 +39,9 @@ ehr-anomaly-detection-deep-learning/
 │   ├── data_generator.py     # Controlled synthetic EHR time-series generator
 │   ├── preprocessing.py      # Leakage-safe cleaning, splitting, scaling & windowing
 │   ├── lstm_autoencoder.py   # LSTM Autoencoder, thresholding & checkpoint/resume
+│   ├── anomaly_detection.py  # Unified scoring, thresholding & alert table builder
 │   ├── baseline.py           # Isolation Forest baseline on identical splits
-│   ├── evaluation.py         # Metrics (Precision/Recall/F1/ROC-AUC/PR-AUC) & plots
+│   ├── evaluation.py         # Metrics (Accuracy/Precision/Recall/F1/ROC-AUC/PR-AUC) & plots
 │   └── inference.py          # Batch & patient-level scoring without retraining
 ├── models/               # Local placeholder only (weights/checkpoints in Drive)
 ├── dashboard/
