@@ -45,6 +45,11 @@ class SyntheticDataConfig:
 class DrivePaths:
     """Google Drive directory layout used inside Google Colab."""
 
+    repo_dir: Path = field(
+        default_factory=lambda: Path(
+            "/content/drive/MyDrive/ehr-anomaly-detection-deep-learning"
+        )
+    )
     base_dir: Path = field(
         default_factory=lambda: Path("/content/drive/MyDrive/ehr-anomaly-detection")
     )

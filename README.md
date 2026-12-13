@@ -84,7 +84,7 @@ ehr-anomaly-detection-deep-learning/
 2. Select **File → Open notebook → GitHub** and enter:
    `https://github.com/Hassan285hk/ehr-anomaly-detection-deep-learning`
 3. Enable GPU acceleration: **Runtime → Change runtime type → T4 GPU** (automatic CPU fallback is built in).
-4. Run the notebooks in order:
+4. Run the notebooks in order (each notebook checks if Google Drive is already mounted, sets the working directory to `/content/drive/MyDrive/ehr-anomaly-detection-deep-learning`, and syncs safely without overwriting existing files):
    - `notebooks/01_setup_and_synthetic_data.ipynb` — Hardware check, Drive mount, repo sync, synthetic dataset generation.
    - `notebooks/02_preprocessing_and_eda.ipynb` — Leakage-safe patient-wise splits, scaling, and sliding-window creation.
    - `notebooks/03_train_lstm_autoencoder.ipynb` — LSTM Autoencoder training with periodic Drive checkpoint/resume & validation thresholding.
